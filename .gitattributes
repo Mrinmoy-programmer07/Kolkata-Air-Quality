@@ -1,0 +1,6 @@
+# Store text files with LF line endings, whatever system they were edited on.
+* text=auto
+
+*.png  binary
+*.gz   binary
+*.xlsx binary
