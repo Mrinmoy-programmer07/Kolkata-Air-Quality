@@ -127,7 +127,7 @@ Downloaded on 25 December 2026.
 | `notebooks` | Cleaning steps, then analysis and charts |
 | `excel` | Summary with formulas and two PivotTables |
 | `charts`, `screenshots` | Pictures used on this page |
-| `data` | Raw Kolkata files and clean tables. The database is left out because the build step makes it in seconds |
+| `data` | Raw Kolkata files and clean tables, with [every column explained](data/README.md). The database is left out because the build step makes it in seconds |
 | `tests` | Checks for the cleaning rules, the database, the scripts and the main figures on this page |
 
 ## Run it yourself
