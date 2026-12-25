@@ -6,6 +6,7 @@ $excel = New-Object -ComObject Excel.Application
 try {
     $excel.DisplayAlerts = $false
     $book = $excel.Workbooks.Open($path)
+    foreach ($old in @($book.Worksheets | Where-Object { $_.Name -eq "Pivots" })) { $old.Delete() }  # safe to run again
     $data = $book.Worksheets.Item("Data")
     $sheet = $book.Worksheets.Add([Type]::Missing, $book.Worksheets.Item("Summary"))
     $sheet.Name = "Pivots"
