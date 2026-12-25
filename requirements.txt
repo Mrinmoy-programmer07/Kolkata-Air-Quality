@@ -1,0 +1,7 @@
+pandas
+matplotlib
+requests
+duckdb
+openpyxl
+ipykernel
+pytest

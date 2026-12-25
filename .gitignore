@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+~$*
+
+# Rebuilt by scripts/02_build_database.py
+data/clean/air_quality.db
+
+# Private interview notes
+STUDY_NOTES.*

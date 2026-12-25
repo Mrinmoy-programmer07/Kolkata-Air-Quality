@@ -1,0 +1,5 @@
+step,pm25,pm10
+raw,1684961,1690808
+"error codes, negatives, zeros removed",1684961,1690808
+stuck sensor runs removed,1671775,1687673
+PM2.5 above PM10 removed,1671587,1687485
