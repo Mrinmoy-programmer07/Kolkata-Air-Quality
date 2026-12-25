@@ -113,8 +113,16 @@ def download_weather():
     print(f"weather: {len(reply.text.splitlines()) - 4} days")
 
 
-if __name__ == "__main__":
-    RAW.mkdir(parents=True, exist_ok=True)
+def main(parts):
     others = {"official": download_official, "consulate": download_consulate, "weather": download_weather}
-    for part in sys.argv[1:] or [*YEARS, *others]:
-        others[part]() if part in others else download_year(int(part))
+    choices = [*map(str, YEARS), *others]
+    unknown = [part for part in parts if part not in choices]
+    if unknown:  # stop before downloading anything
+        raise SystemExit(f"Unknown part: {', '.join(unknown)}. Choose from: {', '.join(choices)}")
+    RAW.mkdir(parents=True, exist_ok=True)
+    for part in parts or choices:
+        others[part]() if part in others else download_year(part)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

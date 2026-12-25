@@ -15,3 +15,19 @@ def test_excel_step_names_the_missing_step_when_there_is_no_database(tmp_path, m
     with pytest.raises(SystemExit, match="02_build_database.py"):
         excel.main()
     assert list(clean.iterdir()) == []  # no empty database left behind
+
+
+def test_download_rejects_a_mistyped_part_before_doing_any_work(tmp_path, monkeypatch, capsys):
+    download = import_module("01_download")
+    (tmp_path / "weather_daily.csv").touch()  # already there, so "weather" needs no internet
+    monkeypatch.setattr(download, "RAW", tmp_path)
+    with pytest.raises(SystemExit, match="wether"):
+        download.main(["weather", "wether"])
+    assert capsys.readouterr().out == ""
+
+
+def test_download_rejects_a_year_this_project_does_not_use(tmp_path, monkeypatch):
+    download = import_module("01_download")
+    monkeypatch.setattr(download, "RAW", tmp_path)
+    with pytest.raises(SystemExit, match="2018"):
+        download.main(["2018"])
