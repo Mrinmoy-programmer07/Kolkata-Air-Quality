@@ -48,7 +48,10 @@ def set_widths(sheet, widths):
 
 
 def main():
-    with closing(sqlite3.connect(ROOT / "data" / "clean" / "air_quality.db")) as db:
+    database = ROOT / "data" / "clean" / "air_quality.db"
+    if not database.exists():  # connecting would create an empty one
+        raise SystemExit("No database yet. Run scripts/02_build_database.py first.")
+    with closing(sqlite3.connect(database)) as db:
         data, city = pd.read_sql(DATA_SQL, db), pd.read_sql(CITY_SQL, db)
     for table in (data, city):
         table["date"] = pd.to_datetime(table["date"]).dt.date
