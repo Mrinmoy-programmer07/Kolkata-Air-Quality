@@ -131,7 +131,7 @@ Downloaded on 25 December 2026.
 | `tests` | Checks for the cleaning rules |
 
 ## Run it yourself
-On Windows, from the project folder. The Kolkata data is already included, so you can start from the cleaning step:
+On Windows with Python 3.14, from the project folder. `requirements.txt` lists the exact package versions I used. The Kolkata data is already included, so you can start from the cleaning step:
 
 ```powershell
 python -m venv .venv

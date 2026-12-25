@@ -1,7 +1,8 @@
-pandas
-matplotlib
-requests
-duckdb
-openpyxl
-ipykernel
-pytest
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+requests==2.34.2
+duckdb==2.0.1
+openpyxl==3.1.5
+ipykernel==7.4.0
+pytest==9.2.0
