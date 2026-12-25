@@ -26,11 +26,11 @@ CREATE TABLE weather (                       -- one row per day for the whole ci
 CREATE TABLE readings (                      -- one row per station per day
     station_id  INTEGER NOT NULL REFERENCES stations (station_id),
     date        TEXT    NOT NULL,
-    pm25        REAL,                        -- daily average, micrograms per cubic metre
-    pm10        REAL,
-    pm25_hours  INTEGER NOT NULL,            -- hours with data behind the average
-    pm10_hours  INTEGER NOT NULL,
-    fixed_ratio INTEGER NOT NULL,            -- 1 = PM2.5 was a constant share of PM10 that day
+    pm25        REAL CHECK (pm25 > 0),       -- daily average, micrograms per cubic metre
+    pm10        REAL CHECK (pm10 > 0),
+    pm25_hours  INTEGER NOT NULL CHECK (pm25_hours BETWEEN 0 AND 24),  -- hours with data behind the average
+    pm10_hours  INTEGER NOT NULL CHECK (pm10_hours BETWEEN 0 AND 24),
+    fixed_ratio INTEGER NOT NULL CHECK (fixed_ratio IN (0, 1)),        -- 1 = PM2.5 was a constant share of PM10 that day
     PRIMARY KEY (station_id, date)
 );
 
